@@ -1,0 +1,77 @@
+{{ define "main" }}
+{{ partial "hero.html" . }}
+{{ partial "ticker.html" . }}
+
+{{/* ---- RESUME TRANSMISSION: last post you were reading (localStorage) ---- */}}
+<div class="container">
+  <div class="resume-slot" id="resume-slot" hidden>
+    <span class="resume-label">◈ RESUME TRANSMISSION</span>
+    <a href="#" class="resume-link" id="resume-link"></a>
+    <button type="button" class="resume-dismiss" id="resume-dismiss" aria-label="Dismiss">×</button>
+  </div>
+</div>
+
+{{/* ---- FEATURED POSTS: newest post large, next 3 stacked ---- */}}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">{{ site.Params.featuredTitlePlain | default "Featured" }} <span class="gradient-text">{{ site.Params.featuredTitleAccent | default "Articles" }}</span></h2>
+      {{- with site.GetPage "/posts" }}
+      <a href="{{ .RelPermalink }}" class="see-all">See all →</a>
+      {{- end }}
+    </div>
+
+    {{- $posts := site.RegularPages }}
+    {{- if gt (len $posts) 0 }}
+    <div class="featured-grid">
+      {{- partial "post-card.html" (dict "p" (index $posts 0) "variant" "large" "showExcerpt" true "showAuthor" true) }}
+      {{- with first 3 (after 1 $posts) }}
+      <div class="card-stack">
+        {{- range . }}
+        {{- partial "post-card.html" (dict "p" . "variant" "small" "showExcerpt" false "showAuthor" true) }}
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+{{/* ---- CATEGORY STRIP (params-driven, or derived from content taxonomy) ---- */}}
+{{ partial "category-strip.html" . }}
+
+{{/* ---- RECENT POSTS: numbered rows, posts 5-9 ---- */}}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Recent <span class="gradient-text">Posts</span></h2>
+      {{- with site.GetPage "/posts" }}
+      <a href="{{ .RelPermalink }}" class="see-all">All posts →</a>
+      {{- end }}
+    </div>
+    {{- with first 5 (after 4 $posts) }}
+    <div class="post-list">
+      {{- range $i, $p := . }}
+      <article class="post-row">
+        <div class="post-row-num">{{ printf "%02d" (add $i 1) }}</div>
+        <div class="post-row-content">
+          <div class="post-row-meta">
+            {{- $catName := "" }}{{ with $p.Params.categories }}{{ $catName = index . 0 }}{{ end }}
+            {{- with $catName }}
+            {{- $meta := partial "category-meta.html" (dict "name" .) }}
+            <span class="tag tag-{{ $meta.color }}">{{ . }}</span>
+            {{- end }}
+            <span class="post-row-date">{{ $p.Date.Format "January 2" }}</span>
+          </div>
+          <h3 class="post-row-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+        </div>
+        <a href="{{ $p.RelPermalink }}" class="post-row-arrow">→</a>
+      </article>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+{{ partial "newsletter.html" . }}
+{{ end }}

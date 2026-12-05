@@ -1,0 +1,25 @@
+name = "Gemma"
+license = "MIT"
+licenselink = "https://github.com/RageXca/gemma-hugo-theme/blob/main/LICENSE.md"
+description = "Dark cyberpunk / anime-culture blog theme — neon cyan/purple/pink, scanlines, hologram hero, news ticker. Ported from the NEURALWAVE design."
+homepage = "https://github.com/RageXca/gemma-hugo-theme"
+demosite = "https://ragex.ca/"
+tags = ["blog", "dark", "cyberpunk", "anime", "gaming", "neon", "portfolio"]
+features = [
+  "blog",
+  "taxonomy-driven categories and tags",
+  "config-driven hero, ticker, categories, footer",
+  "responsive",
+  "zero JavaScript",
+  "reading time",
+  "pagination",
+]
+min_version = "0.112.0"
+
+[author]
+  name = "RageXca"
+  homepage = "https://ragex.ca/"
+
+[original]
+  name = "NEURALWAVE static design"
+  homepage = "https://web.ragex.ca/project/gemma/"
